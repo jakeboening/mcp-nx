@@ -1,0 +1,158 @@
+/******************************************************************************
+Returns the mass properties of the  specified collection of solid or sheet
+bodies.
+
+Specify units and a density value, and either an accuracy value
+(set accuracy = 1) or relative tolerances (set accuracy = 2) for the mass
+property computations.
+
+For simple analytic solid or sheet bodies (e.g., planes, cylinders), an
+accuracy value of 0.9 is sufficient. For more complicated solids or
+B-Surface sheet body faces, accuracy values closer to 1.0 may be
+necessary.
+
+If Relative Tolerances are specified, the system iterates on accuracy
+values until successive mass property values are within the specified
+relative tolerances.
+
+The relative tolerance values are defined by the test value (or estimated
+relative tolerance) is where MP(n) is the mass property value for the n-th
+iteration on the accuracy value.
+
+If a relative tolerance of 0.0 is specified, no testing is done for the
+corresponding mass property value, although all the mass property
+values are computed using the same accuracy values.
+
+Environment: Internal  and  External
+See Also:
+
+History:
+ ******************************************************************************/
+extern UFUNEXPORT int UF_MODL_ask_mass_props_3d(
+tag_t * objects ,/* <I,len:num_objs> num_objs
+                        Array of solid or sheet body identifiers,
+                        Solid bodies for analysis type 1,
+                        Sheet bodies for analysis types 2 and 3
+                 */
+extern UFUNEXPORT int UF_MODL_ask_mass_props_3d(
+tag_t * objects ,/* <I,len:num_objs> num_objs
+                        Array of solid or sheet body identifiers,
+                        Solid bodies for analysis type 1,
+                        Sheet bodies for analysis types 2 and 3
+                 */
+int num_objs ,/* <I>
+              Number of objects
+              */
+int type ,/* <I>
+          Type of 3D Analysis
+          1 =  Solid Bodies
+          2 =  Thin Shell - Sheet Bodies
+          3  =  Bounded by Sheet Bodies
+          */
+int   units ,/* <I>
+             Units of mass and length
+             1 = Pounds and inches
+             2 = Pounds and feet
+             3 = Grams and centimeters
+             4 = Kilograms and meters
+             */
+double  density ,/* <I>
+                 Density - Mass per unit volume (Mass per unit area for thin
+                 shell).  Not used for solid body analysis; for solid bodies
+                 the densities of the solid bodies are used in the analysis
+                 and the density of the combined set of bodies is output
+                 in the mass properties array (mass_props[46]).
+                 */
+int accuracy ,/* <I>
+              1 = Use Accuracy
+              2 = Use Relative Tolerances
+              */
+double acc_value[11] ,/* <I>
+                      [0]    =  Accuracy value between 0.0 and 1.0
+                                if accuracy = 1
+                      [1-10] not used if accuracy = 1
+                      [0]   = Relative Tolerance for Area if accuracy = 2
+                      [1]   = Relative Tolerance for Volume
+                      [2-4] = Relative Tolerances for First Moments (centroidal)
+                      [5-7] = Relative Tolerances for Moments of Inertia
+                              (centroidal)
+                      [8-10]= Relative Tolerances for Products of Inertia
+                              (centroidal)
+
+                      */
+double  mass_props[47] ,/* <O>
+                        Mass properties
+                        [0]     = Surface Area
+                        [1]     = Volume (0.0 For Thin Shell)
+                        [2]     = Mass
+                        [3-5]   = Center Of Mass (COFM), WCS
+                        [6-8]   = First Moments (centroidal)
+                        [9-11]  = Moments Of Inertia, WCS
+                        [12-14] = Moments Of Inertia (centroidal)
+                        [15]    = Spherical Moment Of Inertia
+                        [16-18] = Inertia Products, WCS
+                        [19-21] = Inertia Products (centroidal)
+                        [22-30] = Principal Axes, WCS
+                        [31-33] = Principal Moments (centroidal)
+                        [34-36] = Radii Of Gyration, WCS
+                        [37-39] = Radii Of Gyration (centroidal)
+                        [40]    = Spherical Radius Of Gyration
+                        [41-45] = Unused
+                        [46]    = Density
+                        */
+double  statistics[13]  /* <O>
+                        Errors are Estimates of the Relative Tolerances
+                        achieved if accuracy = 2; otherwise
+                         +/- range errors are given
+                        [0]  = Error For Surface Area
+                        [1]  = Error For Volume
+                        [2]  = Error For Mass
+                        [3]  = Radius Of Error Sphere
+                        [4]  = Error For Moment XC
+                        [5]  = Error For Moment YC
+                        [6]  = Error For Moment ZC
+                        [7]  = Error For Moment Of Inertia XC
+                        [8]  = Error For Moment Of Inertia YC
+                        [9]  = Error For Moment Of Inertia ZC
+                        [10] = Error For Product Of Inertia XCYC
+                        [11] = Error For Product Of Inertia YCZC
+                        [12] = Error For Product Of Inertia XCZC
+                        */
+);
+
+/***************************************************************************
+   Prototypes for Feature Modeling
+  ***************************************************************************/
+
+/****************************************************************************
+Creates an offset.
+
+Environment: Internal  and  External
+See Also:
+History:
+ ***************************************************************************/
+extern UFUNEXPORT int UF_MODL_create_feature_offset(
+char * offset ,/* <I>
+               Offset
+               */
+uf_list_p_t features ,/* <I>
+                      Offset feature object list.
+                      */
+tag_t * feature_obj_id  /* <O>
+                        Feature object identifier of created feature offset
+                        */
+);
+
+/********************************************************************
+Gets the offset parameters.
+
+Environment: Internal  and  External
+See Also:
+History:
+********************************************************************/
+extern UFUNEXPORT int UF_MODL_ask_offset_parms(
+tag_t feature_obj_id ,/* <I>
+                      A feature object identifier
+                      */
+int edit ,/* <I>
+          This is an unused flag. It used to determine whether

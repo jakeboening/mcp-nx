@@ -1,0 +1,19 @@
+Usage: run_journal [ -pim ] [ -nx | -simcenter3d ] [ -r=<filename>[,lang=<lang>][,format=<format>] ] [ -allow_redo ] <journal-file> [ -args .... ]
+    Runs a journal file from the command line
+    
+    -pim           Run the journal with NX connected to Teamcenter
+                   Any arguments after -pim that are not in the list below but are before
+                   the -args switch are assumed to be for setting up the Teamcenter session,
+                   examples are -u=<user>, -p=<password> and -g=<group>
+    -r=<filename>[,lang=<lang>][,format=<format>]
+                   Rerecord a new journal to the given file name
+                   <lang> must be vb, cpp, cs, java or py
+                   <format> must be ascii, utf8, unicode, or unicode_big_endian
+    -args ...      Pass the rest of the command line after this as
+                   an array of strings to Main in the journal file
+    -allow_redo    Enables redo, useful for tests but not for normal automation and
+                   takes some resources when enabled
+    -nx            Runs the journal in NX
+    -simcenter3d   Runs the journal in SimCenter3D
+                   -nx and -simcenter3d can't be used at the same time
+    -help          Prints this message

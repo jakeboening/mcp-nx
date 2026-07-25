@@ -1,0 +1,3239 @@
+IMPORT_OK
+
+======================================================================
+CLASS PartCollection
+--- New: <missing: type object 'NXOpen.PartCollection' has no attribute 'New'>
+--- NewDisplay:
+Creates a new .prt part and sets this part as the active display part. 
+
+
+
+
+
+**Note:</b> This method should only be used to create new .prt parts.
+Use :py:meth:`NXOpen.PartCollection.NewBaseDisplay` to
+create other types of parts other than .prt parts.
+
+
+
+
+
+Signature ``NewDisplay(name, units)`` 
+
+:param name:  Name of new part  
+:type name: str 
+:param units:  Units of new part  
+:type units: :py:class:`NXOpen.PartUnits` 
+:returns:  Newly created part  
+:rtype: :py:class:`NXOpen.Part` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- NewBase:
+Creates a new part.  
+
+
+
+
+Signature ``NewBase(name, units)`` 
+
+:param name:  Name of new part  
+:type name: str 
+:param units:  Units of new part  
+:type units: :py:class:`NXOpen.BasePartUnits` 
+:returns:  Newly created part  
+:rtype: :py:class:`NXOpen.BasePart` 
+
+.. versionadded:: NX1847.0.0
+
+
+
+
+
+
+License requirements: None.
+--- NewBaseDisplay:
+Creates a new part and sets this part as the active display part.  
+
+
+
+
+Signature ``NewBaseDisplay(name, units)`` 
+
+:param name:  Name of new part  
+:type name: str 
+:param units:  Units of new part  
+:type units: :py:class:`NXOpen.BasePartUnits` 
+:returns:  Newly created part  
+:rtype: :py:class:`NXOpen.BasePart` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Open:
+Opens an existing .prt part, but does not set it to be the active display part. 
+
+
+
+See :py:meth:`OpenDisplay`.
+
+
+**Note:</b> This method should only be used to open .prt parts.
+Use :py:meth:`NXOpen.PartCollection.OpenBase` to
+open other types of parts other than .prt parts.
+
+
+
+
+
+Signature ``Open(filename)`` 
+
+:param filename: 
+:type filename: str 
+:returns: a tuple 
+:rtype: A tuple consisting of (part, loadStatus). part is a :py:class:`NXOpen.Part`. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Parts            that could not be loaded and their associated errors. 
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- OpenBase:
+Opens an existing part, but does not set it to be the active display part.  
+
+
+
+See :py:meth:`OpenBaseDisplay`.
+
+
+**Note:</b> This method can also be used to open bookmark files and parts other than .prt parts.
+
+
+
+
+
+Signature ``OpenBase(filename)`` 
+
+:param filename: 
+:type filename: str 
+:returns: a tuple 
+:rtype: A tuple consisting of (part, loadStatus). part is a :py:class:`NXOpen.BasePart`. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Parts            that could not be loaded and their associated errors. 
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- OpenBaseDisplay:
+Opens an existing part and sets this part as the active display part.  
+
+
+
+This is equivalent to :py:meth:`OpenActiveDisplay` with the option
+:py:class:`NXOpen.DisplayPartOption.ReplaceExisting <NXOpen.DisplayPartOption>`.
+
+This method will load components in the following manner depending
+on how the :py:meth:`NXOpen.LoadOptions.ComponentsToLoad` 
+property is set:
+
+1) "All Components" (:py:class:`NXOpen.LoadOptionsLoadComponents.All <NXOpen.LoadOptionsLoadComponents>`)
+will load all components of the assembly.
+
+
+
+
+2) "Last Used Component Set" (:py:class:`NXOpen.LoadOptionsLoadComponents.LastSet <NXOpen.LoadOptionsLoadComponents>`)
+will load the components in the last saved component set.
+
+
+
+
+
+3) "No Components" (:py:class:`NXOpen.LoadOptionsLoadComponents.None <NXOpen.LoadOptionsLoadComponents>`),
+"Use Last Filter" (:py:class:`NXOpen.LoadOptionsLoadComponents.LastFilter <NXOpen.LoadOptionsLoadComponents>`) or
+"Specify Filter" (:py:class:`NXOpen.LoadOptionsLoadComponents.SpecifyFilter <NXOpen.LoadOptionsLoadComponents>`)
+will load none of the components of the assembly.
+
+
+
+
+
+**Note:</b> This method can also be used to open bookmark files and parts other than .prt parts.
+
+
+
+
+
+**Note:</b>  If this method is used in batch mode for a bookmark file which had been
+created using any of these options:
+:py:class:`BasePartBookmarkOption.AllPlusDisplay <BasePartBookmarkOption>`
+:py:class:`BasePartBookmarkOption.ComponentGroupsLoadOptionsPlusDisplay <BasePartBookmarkOption>`
+:py:class:`BasePartBookmarkOption.ComponentGroupsOnlyPlusDisplay <BasePartBookmarkOption>`
+:py:class:`BasePartBookmarkOption.DisplayOnly <BasePartBookmarkOption>`
+the display data in the bookmark file will not be applied to the active display part.
+
+
+
+
+
+Signature ``OpenBaseDisplay(filename)`` 
+
+:param filename: 
+:type filename: str 
+:returns: a tuple 
+:rtype: A tuple consisting of (part, loadStatus). part is a :py:class:`NXOpen.BasePart`. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Parts             that could not be loaded and their associated errors. 
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- OpenActiveDisplay:
+Opens an existing part and sets this part as the active display part.  
+
+
+
+Depending on the input options this part may be displayed in addition to other, already displayed part.
+See also See :py:class:`NXOpen.DisplayPartOption`.
+
+
+Signature ``OpenActiveDisplay(filename, displayPartOption)`` 
+
+:param filename: 
+:type filename: str 
+:param displayPartOption:  Controls whether or not the part will replace the existing active display part.  
+:type displayPartOption: :py:class:`NXOpen.DisplayPartOption` 
+:returns: a tuple 
+:rtype: A tuple consisting of (part, loadStatus). part is a :py:class:`NXOpen.BasePart`. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Parts that could not be loaded and their associated errors and warnings. 
+.. versionadded:: NX12.0.0
+
+
+
+
+
+
+License requirements: None.
+--- OpenDisplay:
+Opens an existing .prt part and sets this part as the active display part. 
+
+
+
+
+
+**Note:</b> This method should only be used to open .prt parts.
+Use :py:meth:`NXOpen.PartCollection.OpenBaseDisplay` to
+open other types of parts other than .prt parts.
+
+
+
+
+This method will load components in the following manner depending
+on how the :py:meth:`NXOpen.LoadOptions.ComponentsToLoad` 
+property is set:
+
+1) "All Components" (:py:class:`NXOpen.LoadOptionsLoadComponents.All <NXOpen.LoadOptionsLoadComponents>`)
+will load all components of the assembly.
+
+
+
+
+2) "Last Used Component Set" (:py:class:`NXOpen.LoadOptionsLoadComponents.LastSet <NXOpen.LoadOptionsLoadComponents>`)
+will load the components in the last saved component set.
+
+
+
+
+
+3) "No Components" (:py:class:`NXOpen.LoadOptionsLoadComponents.None <NXOpen.LoadOptionsLoadComponents>`),
+"Use Last Filter" (:py:class:`NXOpen.LoadOptionsLoadComponents.LastFilter <NXOpen.LoadOptionsLoadComponents>`) or
+"Specify Filter" (:py:class:`NXOpen.LoadOptionsLoadComponents.SpecifyFilter <NXOpen.LoadOptionsLoadComponents>`)
+will load none of the components of the assembly.
+
+
+
+
+
+Signature ``OpenDisplay(filename)`` 
+
+:param filename: 
+:type filename: str 
+:returns: a tuple 
+:rtype: A tuple consisting of (part, loadStatus). part is a :py:class:`NXOpen.Part`. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Parts             that could not be loaded and their associated errors. 
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- SetWork:
+Sets the current work part in the active display part.  
+
+
+The work component will be set to one of the visible components that 
+represent this part in the currently active display part. See :py:meth:`SetWorkComponent`. 
+If no visible component is available, then an exception is thrown.
+
+
+Signature ``SetWork(part)`` 
+
+:param part:  The new work part.  
+:type part: :py:class:`NXOpen.BasePart` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- SetDisplay:
+Sets the active display part.  
+
+
+
+This is equivalent to :py:meth:`NXOpen.PartCollection.SetActiveDisplay` with the option
+:py:class:`NXOpen.DisplayPartOption.ReplaceExisting <NXOpen.DisplayPartOption>`.
+
+
+Signature ``SetDisplay(part, maintainWorkPart, setEntirePart)`` 
+
+:param part:  The new active display part  
+:type part: :py:class:`NXOpen.BasePart` 
+:param maintainWorkPart:  If true, and if the current work part is a component of the                                               new active display part, then the work part remains unchanged. Otherwise                                               the work part is set to the new active display part.                                            
+:type maintainWorkPart: bool 
+:param setEntirePart:  If true, and if maintain_work_part is true,                                                             the reference set of the work_component will be set                                                              to "Entire Part". If false, it will be left unchanged. See                                                             :py:meth:`NXOpen.Assemblies.ComponentAssembly.ReplaceReferenceSet`                                                          
+:type setEntirePart: bool 
+:returns: a tuple 
+:rtype: A tuple consisting of (status, loadStatus). status is a :py:class:`NXOpen.PartCollectionSdpsStatus`.   Returns OK if the work part could be set as requested, or a status code                                                   indicating the reason why this was not possible. loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Any errors and warnings found when loading the new display part. 
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- SetActiveDisplay:
+Sets the active display part.  
+
+
+
+Depending on the input options this part may be displayed in addition to other, already displayed part.
+See also See :py:class:`NXOpen.DisplayPartOption`.
+A call to this method may result in the undo mark list getting reset in order to prevent undo over the display or undisplay of a part.
+
+
+Signature ``SetActiveDisplay(part, displayPartOption, workPartOption)`` 
+
+:param part:  The new displayed part  
+:type part: :py:class:`NXOpen.BasePart` 
+:param displayPartOption:  Controls whether or not the part will replace the existing active display part.  
+:type displayPartOption: :py:class:`NXOpen.DisplayPartOption` 
+:param workPartOption:  Controls what the work part will be in the new active display part.  
+:type workPartOption: :py:class:`NXOpen.PartDisplayPartWorkPartOption` 
+:returns: a tuple 
+:rtype: A tuple consisting of (status, loadStatus). status is a :py:class:`NXOpen.PartCollectionSdpsStatus`.   Returns OK if the work part could be maintained, or a status code                                                        indicating the reason loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Any errors and warnings found when loading the new display part. 
+.. versionadded:: NX12.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Work:
+Returns  the current work part of the session.  
+
+
+This is either the active display part, or 
+a part represented by a component in the active display part's :py:class:`NXOpen.Assemblies.ComponentAssembly`.
+See: :py:meth:`NXOpen.PartCollection.WorkComponent`
+
+
+An error will be thrown if the work part is not a .prt part.
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Work`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.Part` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Display:
+Returns  the currently active display part of the session.  
+
+
+An error will be thrown if the active
+display part is not a .prt part. 
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Display`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.Part` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- FileNew:
+Creates a :py:class:`NXOpen.FileNew` 
+
+Signature ``FileNew()`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.FileNew` 
+
+
+
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS Session
+--- SetUndoMark:
+Creates an undo mark  
+
+
+
+
+Signature ``SetUndoMark(markVisibility, name)`` 
+
+:param markVisibility: 
+:type markVisibility: :py:class:`NXOpen.SessionMarkVisibility` 
+:param name:  mark name  
+:type name: str 
+:returns:  mark ID  
+:rtype: int 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- UndoToMark:
+Undo to the specified mark 
+
+
+
+
+Signature ``UndoToMark(markId, markName)`` 
+
+:param markId:  ID of mark to undo to  
+:type markId: int 
+:param markName:  Name of mark to undo to.  Used only if mark_id not found  
+:type markName: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- UndoToLastVisibleMark:
+Undo to last visible mark.  
+
+
+This will not delete the undo mark. Use
+:py:meth:`UndoLastNVisibleMarks` to delete the undo mark also. 
+
+Signature ``UndoToLastVisibleMark()`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- DeleteUndoMark:
+Deletes an undo mark.  
+
+
+If you want to delete a mark and all marks that were created after that
+mark, use :py:meth:`DeleteUndoMarksUpToMark` instead. 
+
+Signature ``DeleteUndoMark(markId, markName)`` 
+
+:param markId:  ID of mark  
+:type markId: int 
+:param markName:  Name of mark.  Used only if mark_id not found  
+:type markName: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- IsBatch:
+Returns  true if and only if NX is batch mode (or in other words not running interactively).  
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``IsBatch`` 
+
+:returns: 
+:rtype: bool 
+
+.. versionadded:: NX8.0.3
+
+
+
+
+
+
+License requirements: None.
+--- GetObjectManager: <missing: type object 'NXOpen.Session' has no attribute 'GetObjectManager'>
+--- ListingWindow:
+Returns the :py:class:`NXOpen.ListingWindow` belonging to this session 
+
+Signature ``ListingWindow`` 
+
+
+
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+:returns: 
+:rtype: :py:class:`NXOpen.ListingWindow`
+--- FullReleaseNumber:
+Returns  this is an internal API and can be changed at any time 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``FullReleaseNumber`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX2206.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS BasePart
+--- Save:
+Saves the part whether it is modified or not.  
+
+
+
+
+Signature ``Save(saveComponentParts, close)`` 
+
+:param saveComponentParts:  The part's            components are saved if modified if this parameter is set to            :py:class:`NXOpen.BasePartSaveComponents.True <NXOpen.BasePartSaveComponents>`.  
+:type saveComponentParts: :py:class:`NXOpen.BasePartSaveComponents` 
+:param close:  The part is closed if            this parameter is set to :py:class:`NXOpen.BasePartCloseAfterSave.True <NXOpen.BasePartCloseAfterSave>`.  
+:type close: :py:class:`NXOpen.BasePartCloseAfterSave` 
+:returns:  Parts that could not be saved and their associated errors.  
+:rtype: :py:class:`NXOpen.PartSaveStatus` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Close:
+Closes an open part.  
+
+
+
+
+Signature ``Close(wholeTree, closeModified, responses)`` 
+
+:param wholeTree:  If true, unloads all components of the part.            If false, unloads only the top-level part  
+:type wholeTree: :py:class:`NXOpen.BasePartCloseWholeTree` 
+:param closeModified:  Behavior of close if component            parts are modified.  
+:type closeModified: :py:class:`NXOpen.BasePartCloseModified` 
+:param responses:  Class representing list of parts to close or leave open if modified. Only            used if closed_modified is set to            :py:class:`NXOpen.BasePartCloseModified.UseResponses <NXOpen.BasePartCloseModified>`. If            :py:class:`NXOpen.BasePartCloseModified.UseResponses <NXOpen.BasePartCloseModified>` is set, then            any parts that are candidates for being closed that are not in this list            will be closed whether modified or not. See            :py:class:`NXOpen.PartCloseResponses` for how to add responses to this            class.  
+:type responses: :py:class:`NXOpen.PartCloseResponses` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- GetUserAttributes:
+Overloaded method GetUserAttributes
+
+
+
+
+* ``GetUserAttributes(iterator)`` 
+* ``GetUserAttributes()`` 
+* ``GetUserAttributes(includeUnset)`` 
+* ``GetUserAttributes(includeUnset, addStringValues)`` 
+
+``-------------------------------------``
+
+Gets all the attributes that have been set on the given object, if any, that satisfy the given iterator.
+The results will not include information from associated attribute templates of unset attributes.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (without index). The Index data member holds the index.
+The date format set by the Customer Defaults is used.
+Reference type attributes are returned as being of type :py:class:`NXOpen.NXObjectAttributeType.String <NXOpen.NXObjectAttributeType>`,
+and both the ReferenceValue and the calculated StringValue are returned.  
+
+Signature ``GetUserAttributes(iterator)`` 
+
+:param iterator:  :py:class:`NXOpen.AttributeIterator`  
+:type iterator: :py:class:`NXOpen.AttributeIterator` 
+:returns: 
+:rtype: list of :py:class:`NXOpen.NXObjectAttributeInformation_Struct` 
+
+.. versionadded:: NX11.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Gets all the attributes that have been set on the given object.
+The results will not include information from associated attribute templates of unset attributes.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (without index). The Index data member holds the index.
+The date format set by the Customer Defaults is used.
+Reference type attributes are returned as being of type :py:class:`NXOpen.NXObjectAttributeType.String <NXOpen.NXObjectAttributeType>`,
+and both the ReferenceValue and the calculated StringValue are returned.  
+
+Signature ``GetUserAttributes()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.NXObjectAttributeInformation_Struct` 
+
+.. versionadded:: NX8.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Gets all the attributes of the given object.
+Includes option to return information also from associated attribute templates of unset attributes.
+The values returned for unset attributes are the default values from the templates.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (
+--- Units:
+The units of the part file. 
+
+Enum Members
+
+.. csv-table::
+   :header: "Enum Member", "Enum Member Description" 
+
+   "Inches", " - "
+   "Millimeters", " - "
+   "Mix", " - "
+   "Meters", " - "
+   "Micrometers", " - "
+--- PartUnits:
+Returns  the units of the part file.  
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``PartUnits`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.BasePartUnits` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Reopen:
+Reopens a loaded part.  
+
+
+
+
+Signature ``Reopen(wholeTree, closeModified, responses)`` 
+
+:param wholeTree:  If true, unloads all components of the part.            If false, unloads only the top-level part  
+:type wholeTree: :py:class:`NXOpen.BasePartCloseWholeTree` 
+:param closeModified:  Behavior of close if component            parts are modified.  
+:type closeModified: :py:class:`NXOpen.BasePartCloseModified` 
+:param responses:  Class representing list of parts to close or leave open if modified. Only            used if closed_modified is set to            :py:class:`NXOpen.BasePartCloseModified.UseResponses <NXOpen.BasePartCloseModified>`. If            :py:class:`NXOpen.BasePartCloseModified.UseResponses <NXOpen.BasePartCloseModified>` is set, then            any parts that are candidates for being closed that are not in this list            will be closed whether modified or not. See            :py:class:`NXOpen.PartCloseResponses` for how to add responses to this            class.  
+:type responses: :py:class:`NXOpen.PartCloseResponses` 
+:returns: a tuple 
+:rtype: A tuple consisting of (reloadedPart, reopenReport). reloadedPart is a :py:class:`NXOpen.BasePart`.   The reloaded part reopenReport is a :py:class:`NXOpen.PartReopenReport`.   Report           containing results of reopen command 
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS Expression
+--- Value:
+Returns or sets  the value of a number expression in base units (except for angle-related expressions - see below).  
+
+
+
+NOTE: Avoid this function in new application code.
+
+If the expression has an angular dimension, then the value is assumed to be
+based on degrees, which will not be the base unit value.
+
+
+
+
+To always set or get the actual base unit value, use :py:meth:`NumberValue` instead.
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Value`` 
+
+:returns: 
+:rtype: float 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``Value`` 
+
+:param expressionValue: 
+:type expressionValue: float 
+
+.. versionadded:: NX6.0.1
+
+
+
+
+
+
+License requirements: None.
+--- RightHandSide:
+Returns or sets  the formula (right hand side) of the expression string: "name = formula".  
+
+
+
+NOTE: Avoid this function in new application code.
+
+When setting/getting this property, this function may set/return a modified formula if the expression involves angles.
+If the units of the left and right hand sides of the expression do not have 
+matching angle dimensions then the legacy system required that a conversion factor
+be applied as follows (no matter what units were used for arcAngle):
+The modification performed by these functions can, if needed for some parts, be
+suppressed by setting the environment variable UGII_KF_DONT_CONVERT_FORMULAS_FOR_RADIAN_UNITS
+
+
+
+
+[mm]arcRadius = 5
+[degrees]arcAngle = 5
+[mm]arcLength = arcRadius * arcAngle * pi() / 180.
+
+
+
+
+
+This is no longer needed and, in fact, will give wrong results. Expressions
+are modified on load to remove this conversion factor (pi()/180.). However, legacy callers of this function would
+expect it to be there, so this function will add it, even when returning the formula:
+
+
+
+
+[mm]arcLength = arcRadius * arcAngle
+
+
+
+
+
+To set/get the actual right hand side for all expressions, use instead :py:meth:`GetFormula`.
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``RightHandSide`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``RightHandSide`` 
+
+:param rightHandSide: 
+:type rightHandSide: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Equation:
+Returns  the expression as a string in the form: "name = formula".  
+
+
+
+NOTE: Avoid this function in new application code.
+
+This function may return a modified equation if the expression involves angles.
+If the units of the left and right hand sides of the expression do not have 
+matching angle dimensions then the legacy system required that a conversion factor
+be applied as follows (no matter what units were used for the arcAngle):
+The modification performed by this function can, if needed for some parts, be
+suppressed by setting the environment variable UGII_KF_DONT_CONVERT_FORMULAS_FOR_RADIAN_UNITS
+
+
+
+
+[mm]arcRadius = 5
+[degrees]arcAngle = 5
+[mm]arcLength = arcRadius * arcAngle * pi() / 180.
+
+
+
+
+This is no longer needed and, in fact, will give wrong results. So expressions
+are modified on load to remove this conversion factor (pi()/180.). However, legacy callers to this function would
+expect it to be there, so this function will add it, even if the actual equation is:
+
+
+
+
+[mm]arcLength = arcRadius * arcAngle
+
+
+
+
+To return the actual equation for all expressions, use instead :py:meth:`ExpressionString`.
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Equation`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Type:
+Returns  the type of the expression.  
+
+
+Will be one of the following strings:
+"Number", "String", "Boolean", "Integer", "Point", "Vector", "List" and "Geometric" 
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Type`` 
+
+:returns:  a text string for the expression type  
+:rtype: str 
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Units:
+Returns or sets  the units for the expression.  
+
+
+This must only be used on number expressions.
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Units`` 
+
+:returns:  None if the expression has no units  
+:rtype: :py:class:`NXOpen.Unit` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``Units`` 
+
+:param unitType: 
+:type unitType: :py:class:`NXOpen.Unit` 
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: None.
+--- SetFormula:
+Set the formula part of the expression string: "name = formula".  
+
+
+
+Replaces :py:meth:`RightHandSide` for new application code.
+
+
+Signature ``SetFormula(rightHandSide)`` 
+
+:param rightHandSide: 
+:type rightHandSide: str 
+
+.. versionadded:: NX1872.0.0
+
+
+
+
+
+
+License requirements: None.
+--- GetFormula:
+Get the formula part of the expression string: "name = formula".  
+
+
+
+Replaces :py:meth:`RightHandSide` for new application code.
+
+
+Signature ``GetFormula()`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX1872.0.0
+
+
+
+
+
+
+License requirements: None.
+--- NumberValue:
+Returns or sets  the value of a number expression in base units.  
+
+
+
+Replaces :py:meth:`Value` for new application code.
+NOTE: Base units for angles is radians. 
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``NumberValue`` 
+
+:returns: 
+:rtype: float 
+
+.. versionadded:: NX1872.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``NumberValue`` 
+
+:param expressionValue: 
+:type expressionValue: float 
+
+.. versionadded:: NX1872.0.0
+
+
+
+
+
+
+License requirements: None.
+--- StringValue:
+Returns  the value of string expression.  
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``StringValue`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS ExpressionCollection
+--- Create:
+Creates a unitless number expression.  
+
+
+The formula should likewise be a unitless number. 
+
+Signature ``Create(expressionString)`` 
+
+:param expressionString:  the expression as a string.                                                   Must be in the format: "name = formula".                                                 For example, "x = 1.2 * y + z".  
+:type expressionString: str 
+:returns:  the new expression  
+:rtype: :py:class:`NXOpen.Expression` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- CreateNumberExpression:
+Overloaded method CreateNumberExpression
+
+
+
+
+* ``CreateNumberExpression(expressionString, unitType)`` 
+* ``CreateNumberExpression(name, formula, isUserLocked, units)`` 
+
+``-------------------------------------``
+
+Creates a number expression.
+The calculated units of the formula must be compatible
+with the given units for the expression. A unitless expression may be created
+by setting the units to None. In that case, the formula should also be a unitless number.
+
+
+Signature ``CreateNumberExpression(expressionString, unitType)`` 
+
+:param expressionString:  The expression as a string.  Must be in the format: "name = formula".                                   For example, "x = 1.2 * y + z".  
+:type expressionString: str 
+:param unitType:  units for the expression  
+:type unitType: :py:class:`NXOpen.Unit` 
+:returns:  the new expression  
+:rtype: :py:class:`NXOpen.Expression` 
+
+.. versionadded:: NX1847.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+--- CreateSystemExpression:
+Overloaded method CreateSystemExpression
+
+
+
+
+* ``CreateSystemExpression(expressionString)`` 
+* ``CreateSystemExpression(expressionType, expressionString)`` 
+
+``-------------------------------------``
+
+Creates a unitless number-type system expression.
+The calculated units of the formula should likewise be unitless. 
+After creating a system expression, you should
+associate it with an object, such as a sketch dimension.  System expressions are
+deleted when the object they are associated with is deleted.  
+
+Signature ``CreateSystemExpression(expressionString)`` 
+
+:param expressionString:  the full expression string or or just the formula for the expression.                                   You can specify a name for the expression by providing an                                   expression string in the format: "name = formula".                                   For example, "x = 1.2 * y + z".  If you do not                                   provide a name, a name will be assigned automatically.                                   For example, if the expression string is just the formula "1.2 * y + z", a                                   name will be assigned automatically.  
+:type expressionString: str 
+:returns:  the new expression  
+:rtype: :py:class:`NXOpen.Expression` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Creates a system expression of the specified type.  If the expression is a number, it creates a unitless expression.
+The formula should likewise be unitless. 
+After creating a system expression, you should associate it with an object, such as a sketch dimension.
+System expressions are deleted when the object they are associated with is deleted.  
+
+Signature ``CreateSystemExpression(expressionType, expressionString)`` 
+
+:param expressionType:  The type of the expression, such as "Number", "String", "Boolean", "Integer", "Point" and "Vector"  
+:type expressionType: str 
+:param expressionString:  the full expression string or just the formula for the expression.                                   You can specify a name for the equation by providing a                                   expression_string in the format: "name = formula".                                   For example, "x = 1.2 * y + z".  If you do not                                   provide a name, a name will be assigned automatically.                                   For example, if the expression_string is just the formula
+--- Edit:
+Edits an expression.  
+
+
+Note, there is no difference between this method and
+editing the expression via :py:meth:`NXOpen.Expression.SetFormula`
+if the ExpressionCollection is owned by the part that owns the expression.
+
+NOTE: Avoid using this legacy function for number expression in new application code.
+The calculated dimensionality of the given formula must generally match the dimensionality
+of the expression being edited. If the formula is unitless, then the value calculated by the formula
+is assumed to be in the units of the expression.
+
+
+
+
+This function may set a modified equation formula if the expression involves angles.
+The modification performed by this function can, if needed for some parts, be
+suppressed by setting the environment variable UGII_KF_DONT_CONVERT_FORMULAS_FOR_RADIAN_UNITS.
+If the units of the expression and the formula do not have
+matching angle dimensions then the legacy system required that a conversion factor
+be applied as follows (no matter what units were used for arcAngle):
+
+
+
+
+arcLength = arcRadius * arcAngle * pi() / 180.
+existing units: mm
+
+
+
+
+This is no longer needed and, in fact, will give wrong results. Expressions
+are modified on load to remove this conversion factor. However, legacy code may
+expect to need it and therefore have added it, so this function will remove it
+before writing it to the expression object. Note that the inverse of the
+previously needed conversion factor is added. The function does not attempt to
+actually remove the existing conversion factor text.
+
+
+
+
+arcLength = (arcRadius * arcAngle * pi() / 180.) * (180. / pi())
+existing units: mm
+
+
+
+
+To properly edit an expression, use instead :py:meth:`NXOpen.ExpressionCollection.EditExpression`
+with a formula as follows:
+
+
+
+
+arcLength = arcRadius * arcAngle
+existing units: mm
+
+
+
+
+
+Signature ``Edit(expression, newFormula)`` 
+
+:param expression:  The expression to be edited,             Note: if this expression is not owned by the part that owns             the ExpressionCollection, a new expression will be created             in the part that owns the ExpressionCollection  
+:type expression: :py:class:`NXOpen.Expression` 
+:param newFormula:  What you want to change the formula of the expression to  
+:type newFormula: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- EditExpression:
+Edits an expression.  
+
+
+
+
+Note: There is no difference between this method and
+editing the expression via  :py:meth:`NXOpen.Expression.SetFormula`
+if the ExpressionCollection is owned by the part that owns the expression.
+
+
+
+
+Signature ``EditExpression(expression, newFormula)`` 
+
+:param expression:  The expression to be edited              Note: If this expression is not owned by the part that owns             the ExpressionCollection, a new expression will be created             in the part that owns the ExpressionCollection  
+:type expression: :py:class:`NXOpen.Expression` 
+:param newFormula:  What you want to change the formula of the expression to  
+:type newFormula: str 
+
+.. versionadded:: NX1847.0.0
+
+
+
+
+
+
+License requirements: None.
+--- FindObject:
+Finds the :py:class:`NXOpen.Expression` with the given expression name.  
+
+
+
+An exception will be thrown if no object can be found with the given expression name.  
+
+Signature ``FindObject(journalIdentifier)`` 
+
+:param journalIdentifier:  Expression name to be found  
+:type journalIdentifier: str 
+:returns:  Expression with this name  
+:rtype: :py:class:`NXOpen.Expression` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS MeasureManager
+--- NewDistance:
+Overloaded method NewDistance
+
+
+
+
+* ``NewDistance(units, minMaxFlag, object1, object2)`` 
+* ``NewDistance(units, minMaxFlag, createGeometry, object1, object2)`` 
+* ``NewDistance(units, object1)`` 
+* ``NewDistance(units, object1, mType)`` 
+* ``NewDistance(units, object1, object2)`` 
+* ``NewDistance(units, createGeometry, object1, object2)`` 
+* ``NewDistance(units, object1, startPointForObject1, object2, startPointForObject2)`` 
+* ``NewDistance(units, createGeometry, object1, startPointForObject1, object2, startPointForObject2)`` 
+* ``NewDistance(units, object1, object2, direction)`` 
+* ``NewDistance(units, object1, object2, direction, projType)`` 
+* ``NewDistance(units, object1, object2, direction, projType, createGeometry)`` 
+
+``-------------------------------------``
+
+Create a minimum or maximum distance measure between two objects.
+
+Allowed input objects include - Point, Curve, Edge, Face, Body, 
+Datum Plane. For minimum distance the objects may also include Datum Axis and Facet Body.
+
+
+
+
+Signature ``NewDistance(units, minMaxFlag, object1, object2)`` 
+
+:param units:  Measurement units  
+:type units: :py:class:`NXOpen.Unit` 
+:param minMaxFlag:  chooses minimum or maximum distance  
+:type minMaxFlag: :py:class:`NXOpen.MeasureManagerMeasureType` 
+:param object1:  First object  
+:type object1: :py:class:`NXOpen.DisplayableObject` 
+:param object2:  Second object  
+:type object2: :py:class:`NXOpen.DisplayableObject` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureDistance` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Create a minimum or maximum distance measure between two objects with the option to create smart geometry.
+
+Allowed input objects include - Point, Curve, Edge, Face, Body, 
+Datum Plane. For minimum distance the objects may also include Datum Axis and Facet Body.
+
+
+
+
+Signature ``NewDistance(units, minMaxFlag, createGeometry, object1, object2)`` 
+
+:param units:  Measurement units  
+:type units: :py:class:`NXOpen.Unit` 
+:param minMaxFlag:  chooses minimum or maximum distance  
+:type minMaxFlag: :py:class:`NXOpen.MeasureManagerMeasureType` 
+:param createGeometry:  set creation of a smart geometry  
+:type createGeometry: bool 
+:param object1:  First object  
+:type object1: :py:class:`NXOpen.DisplayableObject` 
+:param object2:  Second object  
+:type object2: :py:class:`NXOpen.DisplayableObject` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureDistance` 
+
+.. versionadded:: NX10.0.0
+
+
+
+
+
+
+License requ
+--- NewMassProperties:
+Overloaded method NewMassProperties
+
+
+
+
+* ``NewMassProperties(massUnits, accuracy, objects)`` 
+* ``NewMassProperties(massUnits, accuracy, createGeometry, objects)`` 
+* ``NewMassProperties(massUnits, accuracy, objects)`` 
+* ``NewMassProperties(massUnits, tolerances, objects)`` 
+* ``NewMassProperties(massUnits, tolerances, createGeometry, objects)`` 
+* ``NewMassProperties(massUnits, tolerances, objects)`` 
+
+``-------------------------------------``
+
+Creates a mass properties measurement object from a selection intent collection.
+
+Mass properties allow for measurement of the area, volume, mass, 
+radius of gyration, weight and centroid of a set of solid bodies.  This function does
+not allow sheet bodies as a valid input.  A typical accuracy value
+would be 0.99, and a value of 0.999 might be used for a more compute intensive and accurate
+measurement.
+
+
+
+
+Signature ``NewMassProperties(massUnits, accuracy, objects)`` 
+
+:param massUnits:  An array of input units:          Area unit, Volume unit, Mass unit, Length unit, Weight unit  
+:type massUnits: list of :py:class:`NXOpen.Unit` 
+:param accuracy:  The accuracy of the calculation (between 0.0 and 1.0)  
+:type accuracy: float 
+:param objects:  Collection of solid bodies  
+:type objects: :py:class:`NXOpen.ScCollector` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureBodies` 
+
+.. versionadded:: NX8.5.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Creates a mass properties measurement object from a selection intent collection with the option
+to create smart geometry.
+
+Mass properties allow for measurement of the area, volume, mass, 
+radius of gyration, weight and centroid of a set of solid bodies.  This function does
+not allow sheet bodies as a valid input.  A typical accuracy value
+would be 0.99, and a value of 0.999 might be used for a more compute intensive and accurate
+measurement.
+
+
+
+
+Signature ``NewMassProperties(massUnits, accuracy, createGeometry, objects)`` 
+
+:param massUnits:  An array of input units:          Area unit, Volume unit, Mass unit, Length unit, Weight unit  
+:type massUnits: list of :py:class:`NXOpen.Unit` 
+:param accuracy:  The accuracy of the calculation (between 0.0 and 1.0)  
+:type accuracy: float 
+:param createGeometry:  enable creation of smart geometry  
+:type createGeometry: bool 
+:param objects:  Collection of solid bodies  
+:type objects: :py:class:`NXOpen.ScCollector` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureBodies` 
+
+.. versionadded:: NX10.0.0
+
+
+
+
+
+
+--- NewAngle:
+Overloaded method NewAngle
+
+
+
+
+* ``NewAngle(units, object1, qualifier1, object2, qualifier2, minorAngle)`` 
+* ``NewAngle(units, object1, qualifier1, object2, qualifier2, minorAngle, trueAngle)`` 
+* ``NewAngle(units, basePoint, endPoint1, endPoint2, minorAngle)`` 
+* ``NewAngle(units, createGeometry, basePoint, endPoint1, endPoint2, minorAngle)`` 
+
+``-------------------------------------``
+
+Create an angle measurement between two objects.
+
+Allowed input objects include - Line, linear edge, Face,
+Datum Plane, Datum Axis.
+
+
+
+The end point qualifier is used for lines and linear edges to determine
+the direction of the vector along the line.
+
+
+
+
+Signature ``NewAngle(units, object1, qualifier1, object2, qualifier2, minorAngle)`` 
+
+:param units:  Measurement units  
+:type units: :py:class:`NXOpen.Unit` 
+:param object1:  First object  
+:type object1: :py:class:`NXOpen.DisplayableObject` 
+:param qualifier1:  first end point qualifier  
+:type qualifier1: :py:class:`NXOpen.MeasureManagerEndpointType` 
+:param object2:  Second object  
+:type object2: :py:class:`NXOpen.DisplayableObject` 
+:param qualifier2:  second end point qualifier  
+:type qualifier2: :py:class:`NXOpen.MeasureManagerEndpointType` 
+:param minorAngle:  selects minimum arc  
+:type minorAngle: bool 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureAngle` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Create an angle measurement between two objects.
+
+Allowed input objects include - Line, linear edge, Face,
+Datum Plane, Datum Axis.
+
+
+
+The end point qualifier is used for lines and linear edges to determine
+the direction of the vector along the line.
+
+
+
+When true angle is set the method of calculation for face to face and face to line
+angle is changed to compute the true angle instead of using the face normals
+
+
+
+
+Signature ``NewAngle(units, object1, qualifier1, object2, qualifier2, minorAngle, trueAngle)`` 
+
+:param units:  Measurement units  
+:type units: :py:class:`NXOpen.Unit` 
+:param object1:  First object  
+:type object1: :py:class:`NXOpen.DisplayableObject` 
+:param qualifier1:  first end point qualifier  
+:type qualifier1: :py:class:`NXOpen.MeasureManagerEndpointType` 
+:param object2:  Second object  
+:type object2: :py:class:`NXOpen.DisplayableObject` 
+:param qualifier2:  second end point qualifier  
+:type qualifier2: :py:class:`NXOpen.MeasureManagerEndpointType` 
+:param minorAngle:  selects minimum arc  
+:type minorAngle: bool 
+:param trueAngle:  s
+--- NewFaceProperties:
+Overloaded method NewFaceProperties
+
+
+
+
+* ``NewFaceProperties(areaUnit, lengthUnit, accuracy, objects)`` 
+* ``NewFaceProperties(areaUnit, lengthUnit, accuracy, objects)`` 
+
+``-------------------------------------``
+
+Creates a face properties measurement object from a selection intent collector.
+
+Face properties allow for measurement of the perimeter and area of a set of faces.
+
+
+
+
+Signature ``NewFaceProperties(areaUnit, lengthUnit, accuracy, objects)`` 
+
+:param areaUnit:  Area unit  
+:type areaUnit: :py:class:`NXOpen.Unit` 
+:param lengthUnit:  Length unit for perimeter  
+:type lengthUnit: :py:class:`NXOpen.Unit` 
+:param accuracy:  accuracy tolerance for calculations  
+:type accuracy: float 
+:param objects:  Collection of faces  
+:type objects: :py:class:`NXOpen.ScCollector` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureFaces` 
+
+.. versionadded:: NX8.5.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Creates a face properties measurement object from the list of input faces.
+
+Face properties allow for measurement of the perimeter and area of a set of faces.
+
+
+
+
+Signature ``NewFaceProperties(areaUnit, lengthUnit, accuracy, objects)`` 
+
+:param areaUnit:  Area unit  
+:type areaUnit: :py:class:`NXOpen.Unit` 
+:param lengthUnit:  Length unit for perimeter  
+:type lengthUnit: :py:class:`NXOpen.Unit` 
+:param accuracy:  accuracy tolerance for calculations  
+:type accuracy: float 
+:param objects:  Array of faces  
+:type objects: list of :py:class:`NXOpen.IParameterizedSurface` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureFaces` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+--- InitializeMassProperties:
+Initialize a mass property measurement from a feature.  
+
+
+
+
+
+
+
+
+
+Signature ``InitializeMassProperties(feature)`` 
+
+:param feature:  Mass property measurement feature  
+:type feature: :py:class:`NXOpen.Measure` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureBodies` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- CreateMeasureBodyBuilder:
+Creates a :py:class:`NXOpen.MeasureBodyBuilder`
+Note:  This class is used internally for measurement, but is not required for creation 
+of a face measurement.  
+
+
+To create face measurements use :py:meth:`NewMassProperties`.  
+
+Signature ``CreateMeasureBodyBuilder(feature)`` 
+
+:param feature: 
+:type feature: :py:class:`NXOpen.NXObject` 
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureBodyBuilder` 
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING")
+
+======================================================================
+CLASS Update
+--- DoUpdate:
+Updates the current session  
+
+
+
+
+Signature ``DoUpdate(undoMark)`` 
+
+:param undoMark:  If any update error occurs, the system will roll back to this                                                      undo mark and throw an exception.  
+:type undoMark: int 
+:returns:  The number of errors in the update module's error list.
+If errors occurred during update they will be added to that
+error list.  To obtain a list of these errors, use
+:py:meth:`NXOpen.Update.ErrorList`  
+:rtype: int 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS UnitCollection
+--- FindObject:
+Finds the :py:class:`Unit` with the given name.  
+
+Signature ``FindObject(name)`` 
+
+:param name:  Name to be found  
+:type name: str 
+:returns:  Unit found  
+:rtype: :py:class:`NXOpen.Unit` 
+
+
+
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- GetBase:
+Find the base unit type for a given measure.  
+
+
+
+The returned unit type depends on whether the part is an inch or millimeter part.  
+
+Signature ``GetBase(measureName)`` 
+
+:param measureName:  the type of measure  
+:type measureName: str 
+:returns:  base unit  
+:rtype: :py:class:`NXOpen.Unit` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+======================================================================
+CLASS Section
+--- AddToSection:
+Overloaded method AddToSection
+
+
+
+
+* ``AddToSection(rules, seed, startConnector, endConnector, helpPoint, featureMode)`` 
+* ``AddToSection(rules, seed, startConnector, endConnector, helpPoint, featureMode, chainWithinFeature)`` 
+
+``-------------------------------------``
+
+Adds selection intent rules to the section.
+
+Signature ``AddToSection(rules, seed, startConnector, endConnector, helpPoint, featureMode)`` 
+
+:param rules:  Selection intent rules. To create selection intent rules see                                 documentation of :py:class:`ScRuleFactory`                                 for more details.  
+:type rules: list of :py:class:`NXOpen.SelectionIntentRule` 
+:param seed:  Seed curve, edge or face 
+:type seed: :py:class:`NXOpen.NXObject` 
+:param startConnector:  It represents the start of the portion of the chain                                                              (or single entity) that is used. If "start_connector"                                                              is null (Nothing), then the start point of the                                                              chained_entity along its "natural" direction is used.                                                              It can be point, curve or edge  
+:type startConnector: :py:class:`NXOpen.NXObject` 
+:param endConnector:  It represents the end of the portion of the chain (or single entity) that is used.                                                           It can be point, curve or edge  
+:type endConnector: :py:class:`NXOpen.NXObject` 
+:param helpPoint:  When ambiguity in multiple solutions is encountered, help_point is used                                         to determine which portion of the chain to use for creating section.                                         It is most useful when used with non-NULL connectors or with Region Boundary Curves rule.  
+:type helpPoint: :py:class:`NXOpen.Point3d` 
+:param featureMode:  Feature create or edit mode. 
+:type featureMode: :py:class:`NXOpen.SectionMode` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+Adds selection intent rules to the section with the option of restricting
+chaining and limit discovery to a single feature.
+
+Signature ``AddToSection(rules, seed, startConnector, endConnector, helpPoint, featureMode, chainWithinFeature)`` 
+
+:param rules:  Selection intent rules. To create selection intent rules see                   
+
+======================================================================
+CLASS ScRuleFactory
+--- CreateRuleCurveFeature:
+Overloaded method CreateRuleCurveFeature
+
+
+
+
+* ``CreateRuleCurveFeature(features)`` 
+* ``CreateRuleCurveFeature(features, partOccurrence)`` 
+* ``CreateRuleCurveFeature(features, partOccurrence, options)`` 
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveFeatureRule`  
+
+Signature ``CreateRuleCurveFeature(features)`` 
+
+:param features:  Features whose curves are used to create this rule.  
+:type features: list of :py:class:`NXOpen.Features.Feature` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveFeatureRule` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveFeatureRule` for the given feature from a part occurrence.  
+
+Signature ``CreateRuleCurveFeature(features, partOccurrence)`` 
+
+:param features:  Features whose curves are used to create this rule.  
+:type features: list of :py:class:`NXOpen.Features.Feature` 
+:param partOccurrence:  Part occurrence of the seed curve that is used to create this rule.  
+:type partOccurrence: :py:class:`NXOpen.DisplayableObject` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveFeatureRule` 
+
+.. versionadded:: NX8.5.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveFeatureRule` for the given feature from a part occurrence.  
+
+Signature ``CreateRuleCurveFeature(features, partOccurrence, options)`` 
+
+:param features:  Features whose curves are used to create this rule.  
+:type features: list of :py:class:`NXOpen.Features.Feature` 
+:param partOccurrence:  Part occurrence of the seed curve that is used to create this rule.  
+:type partOccurrence: :py:class:`NXOpen.DisplayableObject` 
+:param options:  Additional options used to create this rule.  
+:type options: :py:class:`NXOpen.SelectionIntentRuleOptions` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveFeatureRule` 
+
+.. versionadded:: NX1953.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+--- CreateRuleBaseCurveDumb:
+Overloaded method CreateRuleBaseCurveDumb
+
+
+
+
+* ``CreateRuleBaseCurveDumb(curves)`` 
+* ``CreateRuleBaseCurveDumb(curves, options)`` 
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveDumbRule`  
+
+Signature ``CreateRuleBaseCurveDumb(curves)`` 
+
+:param curves:  Curves which creates this rule.  
+:type curves: list of :py:class:`NXOpen.IBaseCurve` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveDumbRule` 
+
+.. versionadded:: NX8.5.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveDumbRule`  
+
+Signature ``CreateRuleBaseCurveDumb(curves, options)`` 
+
+:param curves:  Curves which creates this rule.  
+:type curves: list of :py:class:`NXOpen.IBaseCurve` 
+:param options:  Additional options used to create this rule.  
+:type options: :py:class:`NXOpen.SelectionIntentRuleOptions` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveDumbRule` 
+
+.. versionadded:: NX1953.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+--- CreateRuleCurveDumb:
+Overloaded method CreateRuleCurveDumb
+
+
+
+
+* ``CreateRuleCurveDumb(curves)`` 
+* ``CreateRuleCurveDumb(curves, options)`` 
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveDumbRule`  
+
+Signature ``CreateRuleCurveDumb(curves)`` 
+
+:param curves:  Curves which creates this rule.  
+:type curves: list of :py:class:`NXOpen.Curve` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveDumbRule` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+Creates selection intent rule: :py:class:`NXOpen.CurveDumbRule`  
+
+Signature ``CreateRuleCurveDumb(curves, options)`` 
+
+:param curves:  Curves which creates this rule.  
+:type curves: list of :py:class:`NXOpen.Curve` 
+:param options:  Additional options used to create this rule.  
+:type options: :py:class:`NXOpen.SelectionIntentRuleOptions` 
+:returns: 
+:rtype: :py:class:`NXOpen.CurveDumbRule` 
+
+.. versionadded:: NX1953.0.0
+
+
+
+
+
+
+License requirements: gateway ("UG GATEWAY")
+
+
+``-------------------------------------``
+
+======================================================================
+CLASS TaggedObjectManager
+--- GetTaggedObject:
+Returns the object with the corresponding tag.
+
+Signature: 
+``GetTaggedObject(tag)``  
+
+:param tag: The input tag
+
+:type tag: Tag
+
+:returns:  The object with the corresponding tag  
+:rtype: :py:class:`NXOpen.TaggedObject` 
+
+
+
+
+License requirements: None
+
+======================================================================
+CLASS NXObject
+--- GetUserAttributes:
+Overloaded method GetUserAttributes
+
+
+
+
+* ``GetUserAttributes(iterator)`` 
+* ``GetUserAttributes()`` 
+* ``GetUserAttributes(includeUnset)`` 
+* ``GetUserAttributes(includeUnset, addStringValues)`` 
+
+``-------------------------------------``
+
+Gets all the attributes that have been set on the given object, if any, that satisfy the given iterator.
+The results will not include information from associated attribute templates of unset attributes.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (without index). The Index data member holds the index.
+The date format set by the Customer Defaults is used.
+Reference type attributes are returned as being of type :py:class:`NXOpen.NXObjectAttributeType.String <NXOpen.NXObjectAttributeType>`,
+and both the ReferenceValue and the calculated StringValue are returned.  
+
+Signature ``GetUserAttributes(iterator)`` 
+
+:param iterator:  :py:class:`NXOpen.AttributeIterator`  
+:type iterator: :py:class:`NXOpen.AttributeIterator` 
+:returns: 
+:rtype: list of :py:class:`NXOpen.NXObjectAttributeInformation_Struct` 
+
+.. versionadded:: NX11.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Gets all the attributes that have been set on the given object.
+The results will not include information from associated attribute templates of unset attributes.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (without index). The Index data member holds the index.
+The date format set by the Customer Defaults is used.
+Reference type attributes are returned as being of type :py:class:`NXOpen.NXObjectAttributeType.String <NXOpen.NXObjectAttributeType>`,
+and both the ReferenceValue and the calculated StringValue are returned.  
+
+Signature ``GetUserAttributes()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.NXObjectAttributeInformation_Struct` 
+
+.. versionadded:: NX8.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Gets all the attributes of the given object.
+Includes option to return information also from associated attribute templates of unset attributes.
+The values returned for unset attributes are the default values from the templates.
+The elements of array attributes are returned individually in order of increasing indices. 
+The returned Title of an array element is the array title (
+--- SetUserAttribute:
+Overloaded method SetUserAttribute
+
+
+
+
+* ``SetUserAttribute(info, option)`` 
+* ``SetUserAttribute(title, index, value, option)`` 
+* ``SetUserAttribute(title, index, value, option)`` 
+* ``SetUserAttribute(title, index, value, option)`` 
+* ``SetUserAttribute(title, index, option)`` 
+
+``-------------------------------------``
+
+Creates or modifies an attribute with the option to update or not. 
+NOTE: This method does not support the use of :py:class:`NXOpen.NXObjectAttributeType.Reference <NXOpen.NXObjectAttributeType>`.
+Instead, set the type to :py:class:`NXOpen.NXObjectAttributeType.String <NXOpen.NXObjectAttributeType>` and specify a ReferenceValue.
+NOTE: To set an :py:class:`NXOpen.NXObjectAttributeType.Time <NXOpen.NXObjectAttributeType>` attribute, either a formatted string or a computational value may be used.
+If both are set (the string is not None and the computational value is not (0,0)), then the computational value will take precedence.
+The time value in either case is in the current time zone of the machine running the program.
+
+The following data members of the Info structure are ignored by this method:
+Alias
+Inherited
+Required
+Unset
+Locked
+OwnedBySystem
+PdmBased
+
+The following data members of an attribute cannot be edited once the attribute is set:
+Type 
+Title
+TitleAlias
+Array
+ArrayElementIndex
+The dimensionality of the Unit specification (cannot change from mm to microA, but from mm to cm is fine) 
+
+The following data of an attribute can be set if and only if the attribute is not associated with a template. It cannot be modified once set.
+Array
+Category
+Transient
+
+NOTE: This method should not be used to edit a read-only object such as a Mirrored PMI object.
+If it is, the changes will be overridden when the part is updated.
+NOTE: The valid range for attributes of type date is from 01-Jan-1970 to 31-Dec-2105 
+
+Signature ``SetUserAttribute(info, option)`` 
+
+:param info: 
+:type info: :py:class:`NXOpen.NXObjectAttributeInformation_Struct` 
+:param option: 
+:type option: :py:class:`NXOpen.UpdateOption` 
+
+.. versionadded:: NX8.0.0
+
+
+
+
+
+
+License requirements: None.
+
+
+``-------------------------------------``
+
+Creates or modifies an integer attribute with the option to update or not. 
+To set a non-array attribute, set the index = -1.
+Arrays can be extended only one element at a time.
+NOTE: This method should not be used to edit a read-only object such as a Mirrored PMI object.
+If it is, the changes will be overridden when the part is updated. 
+
+Signature
+
+======================================================================
+CLASS Part
+--- Sketches:
+Returns the SketchCollection instance belonging to this part 
+
+
+
+
+Signature ``Sketches`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+:returns: 
+:rtype: :py:class:`NXOpen.SketchCollection`
+--- Bodies:
+Returns the BodyCollection instance belonging to this part 
+
+
+
+
+Signature ``Bodies`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+:returns: 
+:rtype: :py:class:`NXOpen.BodyCollection`
+--- MeasureManager:
+Returns the measure manager for this part 
+
+
+
+
+Signature ``MeasureManager`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+:returns: 
+:rtype: :py:class:`NXOpen.MeasureManager`
+--- UnitCollection:
+Returns a collection of Units 
+
+
+
+
+Signature ``UnitCollection`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+:returns: 
+:rtype: :py:class:`NXOpen.UnitCollection`
+
+======================================================================
+ENUM/CLASS Session.MarkVisibility MEMBERS: AnyVisibility, Invisible, ValueOf, Visible
+
+======================================================================
+ENUM/CLASS BasePart.SaveComponents MEMBERS: FalseValue, TrueValue, ValueOf
+
+======================================================================
+ENUM/CLASS BasePart.CloseAfterSave MEMBERS: FalseValue, TrueValue, ValueOf
+
+======================================================================
+ENUM/CLASS BasePart.CloseWholeTree MEMBERS: FalseValue, TrueValue, ValueOf
+
+======================================================================
+ENUM/CLASS BasePart.CloseModified MEMBERS: CloseModified, DontCloseModified, UseResponses, ValueOf
+
+======================================================================
+ENUM/CLASS BasePart.Units MEMBERS: Inches, Meters, Micrometers, Millimeters, Mix, ValueOf
+
+======================================================================
+ENUM/CLASS MeasureManager.MeasureType MEMBERS: Maximum, Minimum, ValueOf
+
+======================================================================
+ENUM/CLASS NXObject.AttributeType MEMBERS: Any, Boolean, Integer, Invalid, Null, Real, Reference, String, Time, ValueOf
+
+======================================================================
+ENUM/CLASS Section.Mode MEMBERS: Create, Edit, ValueOf
+
+======================================================================
+ENUM/CLASS DisplayPartOption MEMBERS: AllowAdditional, ReplaceExisting, ValueOf
+
+======================================================================
+ENUM/CLASS NXObject.AttributeInformation MEMBERS: Array, ArrayElementIndex, BooleanValue, Category, CompTimeValue, Expression, ExpressionNotLoaded, Inherited, IntegerValue, IsOverride, Locked, NotSaved, OwnedBySystem, PdmBased, RealValue, ReferenceValue, Required, StringValue, TimeValue, Title, TitleAlias, Type, Unit, Unset
+
+LOADED NXOpen_Features
+
+======================================================================
+CLASS Features.FeatureCollection
+--- CreateBlockFeatureBuilder:
+Creates a Block feature builder  
+
+
+
+
+Signature ``CreateBlockFeatureBuilder(block)`` 
+
+:param block:  :py:class:`NXOpen.Features.Block` to be edited  
+:type block: :py:class:`NXOpen.Features.Feature` 
+:returns:  BlockFeatureBuilder object  
+:rtype: :py:class:`NXOpen.Features.BlockFeatureBuilder` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR features_modeling ("FEATURES MODELING") OR cam_base ("CAM BASE") OR insp_programming ("INSPECTION PROGRAMMING")
+--- CreateExtrudeBuilder:
+Creates a Extrude builder  
+
+
+
+
+Signature ``CreateExtrudeBuilder(extrude)`` 
+
+:param extrude:  :py:class:`NXOpen.Features.Extrude` to be edited  
+:type extrude: :py:class:`NXOpen.Features.Feature` 
+:returns:  ExtrudeBuilder object  
+:rtype: :py:class:`NXOpen.Features.ExtrudeBuilder` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING")
+--- CreateSketchInPlaceBuilder2: <missing: type object 'NXOpen.Features.FeatureCollection' has no attribute 'CreateSketchInPlaceBuilder2'>
+--- CreateCylinderBuilder:
+Creates a :py:class:`NXOpen.Features.CylinderBuilder`  
+
+Signature ``CreateCylinderBuilder(cylinder)`` 
+
+:param cylinder:  :py:class:`NXOpen.Features.Cylinder` to be edited  
+:type cylinder: :py:class:`NXOpen.Features.Feature` 
+:returns: 
+:rtype: :py:class:`NXOpen.Features.CylinderBuilder` 
+
+
+
+
+.. versionadded:: NX5.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR cam_base ("CAM BASE") OR insp_programming ("INSPECTION PROGRAMMING")
+
+======================================================================
+CLASS Features.BlockFeatureBuilder
+--- SetOriginAndLengths:
+*** ERROR system never initialised, sending output to stderr ***
+ERROR: Failed to load C:\Program Files\Python312\libufun.dll
+*** EXCEPTION: Error code  3600004 in line 2195 of D:\workdir\REF\NX2506.1700\src\syss\no\ind\lmldr.c at Mon Jul 20 19:13:42 2026 Central Standard Time (Mexico)
++++ Cannot find image 'libufun'
+*** EXCEPTION: Error code  4245002 in line 134 of o:\nx2506\ip1700\src\syss\no\ind\System_SearchServices.cxx at Mon Jul 20 19:13:42 2026 Central Standard Time (Mexico)
++++ C:\Programs\Siemens\NX2406\nxbin is not a directory
+**** Recursive call to trace back - level 2 ****
+Create a block by setting the origin and the block length, width, and height.  
+
+
+The origin of the block
+is specified by the input origin point in absolute coordinates. The orientation of the block is along 
+the x, y, and z axes of the WCS. 
+
+Signature ``SetOriginAndLengths(originPoint, lengthExpression, widthExpression, heightExpression)`` 
+
+:param originPoint:  Block origin point  
+:type originPoint: :py:class:`NXOpen.Point3d` 
+:param lengthExpression:  Block length in the WCS x direction  
+:type lengthExpression: str 
+:param widthExpression:  Block width in the WCS y direction  
+:type widthExpression: str 
+:param heightExpression:  Block height in the WCS z direction  
+:type heightExpression: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR features_modeling ("FEATURES MODELING") OR cam_base ("CAM BASE") OR insp_programming ("INSPECTION PROGRAMMING")
+--- SetOrigin: <missing: type object 'NXOpen.Features.BlockFeatureBuilder' has no attribute 'SetOrigin'>
+--- BooleanOption:
+Returns  the boolean option 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``BooleanOption`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.GeometricUtilities.BooleanOperation` 
+
+.. versionadded:: NX6.0.0
+
+
+
+
+
+
+License requirements: None.
+--- CommitFeature:
+Commits the feature parameters and creates the feature  
+
+
+
+
+Signature ``CommitFeature()`` 
+
+:returns: 
+:rtype: :py:class:`NXOpen.Features.Feature` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR cam_base ("CAM BASE") OR geometric_tol ("GDT") OR insp_programming ("INSPECTION PROGRAMMING") OR studio_free_form ("STUDIO FREE FORM")
+
+ExtrudeBuilder MEMBERS: AllowSelfIntersectingSection, AngularTolerance, BooleanOperation, ChainingTolerance, Commit, CommitFeature, Destroy, Direction, DistanceTolerance, Draft, FeatureOptions, GetCommittedObjects, GetFeature, GetObject, GetPreviewBody, HideInternalParentFeatureAfterEdit, Limits, Offset, ParentFeatureInternal, PatchSolutionFlag, PatchSurfaceFilename, PlanarTolerance, PreviewBuilder, Section, SetParentFeatureInternal, SetToleranceValues, ShowInternalParentFeatureForEdit, ShowResults, SmartVolumeProfile, SmartVolumeProfile1, SurroundingPatchSurfaceFilename, UnsetParentFeatureInternal, Validate
+
+======================================================================
+CLASS Features.ExtrudeBuilder
+--- Section:
+Returns or sets  the section
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Section`` 
+
+:returns:  out -> The Extrude section.  
+:rtype: :py:class:`NXOpen.Section` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``Section`` 
+
+:param section:  Section to be extruded This parameter may not be None. 
+:type section: :py:class:`NXOpen.Section` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING")
+--- Limits:
+Returns  the extrude limits
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Limits`` 
+
+:returns:  The Extrude Limits.  
+:rtype: :py:class:`NXOpen.GeometricUtilities.Limits` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- BooleanOperation:
+Returns  the extrude boolean operation
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``BooleanOperation`` 
+
+:returns:  The Extrude boolean operation.  
+:rtype: :py:class:`NXOpen.GeometricUtilities.BooleanOperation` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Direction:
+Returns or sets  the extrude direction
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Direction`` 
+
+:returns:  The Extrude direction.  
+:rtype: :py:class:`NXOpen.Direction` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: None.
+
+``-------------------------------------``
+
+Setter Method
+
+
+
+Signature ``Direction`` 
+
+:param direction:  Extrude direction This parameter may not be None. 
+:type direction: :py:class:`NXOpen.Direction` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING")
+
+======================================================================
+CLASS Features.Feature
+--- JournalIdentifier:
+Returns  the identifier that would be recorded in a journal for this object.  
+
+
+
+This may not be the same across different releases of the software. 
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``JournalIdentifier`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- GetFeatureName:
+Returns the displayed name of the feature.  
+
+
+
+
+Signature ``GetFeatureName()`` 
+
+:returns:  displayed name  
+:rtype: str 
+
+.. versionadded:: NX6.0.0
+
+
+
+
+
+
+License requirements: None.
+--- FeatureType:
+Returns  the feature type 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``FeatureType`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Timestamp:
+Returns  the timestamp of the feature 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Timestamp`` 
+
+:returns: 
+:rtype: int 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Suppressed:
+Returns  the suppression status of the feature 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Suppressed`` 
+
+:returns: 
+:rtype: bool 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- GetParents:
+Returns the immediate parent features.  
+
+
+The order in which parents are returned is not significant and may change  
+
+Signature ``GetParents()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.Features.Feature` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING")
+--- GetBodies:
+Returns the bodies created by the feature  
+
+
+
+
+Signature ``GetBodies()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.Body` 
+
+.. versionadded:: NX1899.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR cam_base ("CAM BASE") OR insp_programming ("INSPECTION PROGRAMMING")
+--- GetExpressions:
+Returns the expressions created by the feature.  
+
+
+The order in which expressions are returned is not significant and may change.
+Use :py:meth:`NXOpen.Expression.Description` for a description of how an expression is used  
+
+Signature ``GetExpressions()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.Expression` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR cam_base ("CAM BASE") OR geometric_tol ("GDT") OR insp_programming ("INSPECTION PROGRAMMING")
+
+======================================================================
+ENUM/CLASS Features.Feature.BooleanType MEMBERS: Create, EmbossNormalSide, EmbossOppositeNormalSide, Intersect, Subtract, TransferVoids, Unite, ValueOf
+
+LOADED NXOpen_GeometricUtilities
+has BooleanOperation: True
+
+======================================================================
+ENUM/CLASS GeometricUtilities.Limits MEMBERS: EndExtend, Null, StartExtend, SymmetricOption, Tag, Validate
+
+======================================================================
+ENUM/CLASS GeometricUtilities.Extend MEMBERS: ExtendType, Null, SetValue, Tag, Target, TrimType, Validate, Value
+
+======================================================================
+ENUM/CLASS GeometricUtilities.BooleanOperation MEMBERS: BooleanType, GetBooleanOperationAndBody, GetTargetBodies, GetTargetBodiesCollector, Null, SetBooleanOperationAndBody, SetTargetBodies, Tag, Type, Validate
+
+LOADED NXOpen_Assemblies
+
+======================================================================
+CLASS Assemblies.Component
+--- GetChildren:
+Returns the child components of this component 
+However, it does not return non-geometric components (NGCs)
+To enable this method to also return NGCs, set the following environment variable:
+UGII_ALLOW_NGC_IN_UGOPEN=YES  
+
+
+
+
+Signature ``GetChildren()`` 
+
+:returns: 
+:rtype: list of :py:class:`NXOpen.Assemblies.Component` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Prototype: <missing: type object 'NXOpen.Assemblies.Component' has no attribute 'Prototype'>
+--- DisplayName:
+Returns  the displayable name of the prototype part.  
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``DisplayName`` 
+
+:returns:  The displayable name of the prototype part  
+:rtype: str 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: nx_atlas_testlab_api ("Testlab worker - STS") OR assemblies ("ASSEMBLIES MODULE")
+--- IsSuppressed:
+Returns 
+the suppressed state of the component in its controlling arrangement.  
+
+
+
+This only returns whether or not the component was explicitly suppressed and does not
+reflect when the component is suppressed due to the suppression of an ancestor.
+(See :py:meth:`NXOpen.Assemblies.Component.IsComponentOrAncestorSuppressed`.)
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``IsSuppressed`` 
+
+:returns:  True if the component is suppressed, false otherwise  
+:rtype: bool 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: assemblies ("ASSEMBLIES MODULE")
+
+======================================================================
+CLASS Assemblies.ComponentAssembly
+--- RootComponent:
+Returns  the top-level component, i.e. the component at the root of the component
+tree.  
+
+
+This component corresponds to the part that owns this
+:py:class:`NXOpen.Assemblies.ComponentAssembly`. The components below this will correspond to
+parts added by calling :py:meth:`NXOpen.Assemblies.ComponentAssembly.AddComponent`.
+
+Note that this will be None if there are no components in the tree. (I.e. if the part
+that owns this ComponentAssembly is a piece part.)
+
+
+
+
+The root component and its children may be unavailable if their owning part is not fully loaded.
+If so None will be returned.
+
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``RootComponent`` 
+
+:returns:  The  :py:class:`NXOpen.Assemblies.Component` at the root of this ComponentAssembly's tree  
+:rtype: :py:class:`NXOpen.Assemblies.Component` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- AddComponent:
+Overloaded method AddComponent
+
+
+
+
+* ``AddComponent(partToAdd, referenceSetName, componentName, basePoint, orientation, layer)`` 
+* ``AddComponent(partToAdd, referenceSetName, componentName, basePoint, orientation, layer, uomAsNgc)`` 
+* ``AddComponent(partToAdd, referenceSetName, componentName, basePoint, orientation, layer)`` 
+
+``-------------------------------------``
+
+
+Creates a new :py:class:`NXOpen.Assemblies.Component` in this assembly, based on an existing part file.
+
+
+Signature ``AddComponent(partToAdd, referenceSetName, componentName, basePoint, orientation, layer)`` 
+
+:param partToAdd:  The part that defines the new component  
+:type partToAdd: str 
+:param referenceSetName:  The name of the reference set used to represent the new component  
+:type referenceSetName: str 
+:param componentName:  The name of the new component  
+:type componentName: str 
+:param basePoint:  Location of the new component  
+:type basePoint: :py:class:`NXOpen.Point3d` 
+:param orientation:  Orientation matrix for the new component, in column order.   
+:type orientation: :py:class:`NXOpen.Matrix3x3` 
+:param layer:   The layer to place the new component on                                               -1 means use the original layers defined in the component.                                              0 means use the work layer.                                              1-256 means use the specified layer.  
+:type layer: int 
+:returns: a tuple 
+:rtype: A tuple consisting of (component, loadStatus). component is a :py:class:`NXOpen.Assemblies.Component`.   The new Component loadStatus is a :py:class:`NXOpen.PartLoadStatus`.   Result of loading the                                                                                    part_to_add 
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: nx_atlas_testlab_api ("Testlab worker - STS") OR assemblies ("ASSEMBLIES MODULE")
+
+
+``-------------------------------------``
+
+
+Creates a new :py:class:`NXOpen.Assemblies.Component` in this assembly, based on an existing part file.
+
+
+Signature ``AddComponent(partToAdd, referenceSetName, componentName, basePoint, orientation, layer, uomAsNgc)`` 
+
+:param partToAdd:  The part that defines the new component  
+:type partToAdd: str 
+:param referenceSetName:  The name of the reference set used to represent the new component  
+:type referenceSetName: str 
+:param componentName:  The name of the new component  
+:type componentName: str 
+:param basePoint:  Location of the new component  
+:ty
+UF FAIL ImportError('DLL load failed while importing NXOpen_UF: A dynamic link library (DLL) initialization routine failed.')
+UTIL FAIL ModuleNotFoundError("No module named 'NXOpen_Utilities'")
+
+======================================================================
+CLASS Sketch
+--- Feature:
+Returns  the feature associated with this sketch 
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Feature`` 
+
+:returns:  Associated feature  
+:rtype: :py:class:`NXOpen.Features.Feature` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Name:
+Returns  the custom name of the object.  
+
+
+
+
+``-------------------------------------``
+
+Getter Method
+
+
+
+Signature ``Name`` 
+
+:returns: 
+:rtype: str 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+--- Activate:
+Activates the sketch 
+
+
+
+
+Signature ``Activate(orientView)`` 
+
+:param orientView:  Indicates whether to orient the view to the sketch during activation  
+:type orientView: :py:class:`NXOpen.SketchViewReorient` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR drafting ("DRAFTING") OR geometric_tol ("GDT") OR nx_freeform_1 ("basic freeform modeling")
+--- Deactivate:
+Deactivates the sketch 
+
+
+
+
+Signature ``Deactivate(orientView, updateLevel)`` 
+
+:param orientView:  Indicates whether to orient the view to the model during deactivation  
+:type orientView: :py:class:`NXOpen.SketchViewReorient` 
+:param updateLevel:  Indicates whether just the sketch should be updated or the entire model  
+:type updateLevel: :py:class:`NXOpen.SketchUpdateLevel` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR drafting ("DRAFTING") OR geometric_tol ("GDT") OR nx_freeform_1 ("basic freeform modeling")
+--- Update:
+Overloaded method Update
+
+
+
+
+* ``Update()`` 
+* ``Update(geoms)`` 
+
+``-------------------------------------``
+
+Updates the sketch 
+
+Signature ``Update()`` 
+
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR drafting ("DRAFTING") OR geometric_tol ("GDT") OR nx_freeform_1 ("basic freeform modeling")
+
+
+``-------------------------------------``
+
+Updates the given set of geometries in the sketch 
+
+Signature ``Update(geoms)`` 
+
+:param geoms:  Geoms that need to be updated  
+:type geoms: list of :py:class:`NXOpen.NXObject` 
+
+.. versionadded:: NX4.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR drafting ("DRAFTING") OR geometric_tol ("GDT") OR nx_freeform_1 ("basic freeform modeling")
+
+
+``-------------------------------------``
+
+======================================================================
+CLASS SketchCollection
+--- CreateSketchInPlaceBuilder2:
+Creates a :py:class:`NXOpen.SketchInPlaceBuilder`  
+
+Signature ``CreateSketchInPlaceBuilder2(operation)`` 
+
+:param operation:  The :py:class:`NXOpen.Sketch` to reattach or None to create                                                          a new one  
+:type operation: :py:class:`NXOpen.Sketch` 
+:returns:  SketchInPlaceBuilder object 
+:rtype: :py:class:`NXOpen.SketchInPlaceBuilder` 
+
+
+
+
+.. versionadded:: NX11.0.0
+
+
+
+
+
+
+License requirements: solid_modeling ("SOLIDS MODELING") OR drafting ("DRAFTING") OR geometric_tol ("GDT") OR nx_freeform_1 ("basic freeform modeling")
+--- FindObject:
+Finds the :py:class:`NXOpen.Sketch` with the given name.  
+
+
+
+An exception will be thrown if no object can be found with the given name.
+
+
+Signature ``FindObject(name)`` 
+
+:param name:  The name of the :py:class:`NXOpen.Sketch`  
+:type name: str 
+:returns:  Sketch with this name  
+:rtype: :py:class:`NXOpen.Sketch` 
+
+.. versionadded:: NX3.0.0
+
+
+
+
+
+
+License requirements: None.
+
+DONE

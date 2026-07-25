@@ -1,0 +1,11 @@
+# Local, machine-specific connection settings (see scripts/nx-env.sh)
+scripts/nx-env.local.sh
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+*.log
