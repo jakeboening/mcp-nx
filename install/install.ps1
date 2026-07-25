@@ -1,12 +1,12 @@
 # NX MCP bridge — clean install for the Windows NX machine (PowerShell 5.1).
 #
-# One-liner (after the repo is published; adjust the URL to its raw path):
+# One-liner:
 #
-#   irm https://raw.githubusercontent.com/<you>/mpc-nx/main/install/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/jakeboening/mpc-nx/main/install/install.ps1 | iex
 #
 # Overrides via environment variables, set before running:
 #   NX_MCP_REPO   git URL of this repo   (default below)
-#   NX_MCP_HOME   install directory      (default %USERPROFILE%\nx_mcp\repo)
+#   NX_MCP_HOME   install directory      (default %USERPROFILE%\mpc-nx)
 #   NX_MCP_NXDIR  NX installation to use (skips detection and the prompt)
 #
 # What it does (idempotent — safe to re-run to update):
@@ -26,7 +26,7 @@ function Install-NxMcpBridge {
 $repoUrl = $env:NX_MCP_REPO
 if (-not $repoUrl) { $repoUrl = "https://github.com/jakeboening/mpc-nx.git" }
 $installDir = $env:NX_MCP_HOME
-if (-not $installDir) { $installDir = Join-Path $env:USERPROFILE "nx_mcp\repo" }
+if (-not $installDir) { $installDir = Join-Path $env:USERPROFILE "mpc-nx" }
 
 Write-Host "== NX MCP bridge install =="
 

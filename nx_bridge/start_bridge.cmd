@@ -1,7 +1,7 @@
 @echo off
 rem Start the NX MCP bridge in a headless NX session (run_journal.exe).
 rem Blocks until the bridge receives a "stop" command. Output goes to the
-rem console and %USERPROFILE%\nx_mcp\bridge.log.
+rem console and %USERPROFILE%\mpc-nx\bridge.log.
 setlocal enabledelayedexpansion
 
 rem -- locate NX: honor UGII_BASE_DIR if valid, else scan known install roots

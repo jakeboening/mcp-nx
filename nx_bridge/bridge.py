@@ -18,7 +18,7 @@ Configuration (environment variables, read at start):
   NX_BRIDGE_BIND          bind address                    (default 127.0.0.1)
   NX_BRIDGE_ALLOWED_DIRS  ";"-separated dirs for parts/journals
                                                 (default %USERPROFILE%\\nxwork)
-  NX_BRIDGE_LOG           command log file  (default %USERPROFILE%\\nx_mcp\\bridge.log)
+  NX_BRIDGE_LOG           command log file  (default %USERPROFILE%\\mpc-nx\\bridge.log)
 
 Kept as a single file on purpose: NX journals are executed as one script,
 and a single file keeps install/registration trivial.
@@ -49,7 +49,7 @@ ALLOWED_DIRS = [
     if d.strip()
 ]
 LOG_PATH = os.environ.get("NX_BRIDGE_LOG",
-                          os.path.join(HOME, "nx_mcp", "bridge.log"))
+                          os.path.join(HOME, "mpc-nx", "bridge.log"))
 
 theSession = NXOpen.Session.GetSession()
 

@@ -9,7 +9,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $startCmd = Join-Path $repoRoot "nx_bridge\start_bridge.cmd"
 $port = 4657
 if ($env:NX_BRIDGE_PORT) { $port = [int]$env:NX_BRIDGE_PORT }
-$logDir = Join-Path $env:USERPROFILE "nx_mcp"
+$logDir = Join-Path $env:USERPROFILE "mpc-nx"
 if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir | Out-Null }
 $outLog = Join-Path $logDir "selftest-run_journal.log"
 

@@ -25,26 +25,26 @@ so the system has two halves talking a tiny JSON protocol
 
 ## Setup — Windows side (NX machine)
 
-One-time, in PowerShell (adjust the raw URL once the repo is published):
+One-time, in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/<you>/mpc-nx/main/install/install.ps1 | iex
+irm https://raw.githubusercontent.com/jakeboening/mpc-nx/main/install/install.ps1 | iex
 ```
 
 The installer finds NX, repairs the stale `UGII_BASE_DIR`, clones/updates the
-repo to `%USERPROFILE%\nx_mcp\repo`, creates the allow-listed work dir
+repo to `%USERPROFILE%\mpc-nx`, creates the allow-listed work dir
 `%USERPROFILE%\nxwork`, and sets the `NX_BRIDGE_*` env vars.
 
 Then verify (needs an NX license, i.e. VPN to the license servers):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File $HOME\nx_mcp\repo\install\selftest.ps1
+powershell -ExecutionPolicy Bypass -File $HOME\mpc-nx\install\selftest.ps1
 ```
 
 Start the bridge:
 
 - **Headless** (no NX window, good for automation):
-  `%USERPROFILE%\nx_mcp\repo\nx_bridge\start_bridge.cmd` — holds a batch NX
+  `%USERPROFILE%\mpc-nx\nx_bridge\start_bridge.cmd` — holds a batch NX
   session open until the bridge gets a `stop` command.
 - **Inside the NX GUI** (operates on what the user has open): NX menu
   **Tools > Journal > Play**, pick `nx_bridge\bridge.py`. The NX UI is
@@ -87,7 +87,7 @@ Argument and result shapes: [docs/PROTOCOL.md](docs/PROTOCOL.md).
   `nx_close_part`, `nx_stop_bridge` refuse without `confirm=True`.
 - File paths (parts, journals) must be inside **`NX_BRIDGE_ALLOWED_DIRS`**.
 - Every command is logged on both sides:
-  `%USERPROFILE%\nx_mcp\bridge.log` (Windows) and `~/.nx-mcp/commands.log` (Mac).
+  `%USERPROFILE%\mpc-nx\bridge.log` (Windows) and `~/.nx-mcp/commands.log` (Mac).
 
 ## Example interaction
 
